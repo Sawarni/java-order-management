@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: order-management
+
+  modulith:
+    events:
+      republish-outstanding-events-on-restart: true
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_management
+    username: order_app
+    password: OrderApp@2026
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
