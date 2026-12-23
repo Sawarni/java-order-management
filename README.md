@@ -1,6 +1,6 @@
 # Order Management
 
-[![Build and test](https://github.com/Sawarni/java-order-management/actions/workflows/ci.yml/badge.svg)](https://github.com/Sawarni/java-order-management/actions/workflows/ci.yml)
+[![Build and test](https://github.com/Sawarni/java-order-management/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Sawarni/java-order-management/actions/workflows/ci.yml)
 
 A Spring Boot service for managing products, product categories, and inventory. Creating a product publishes an event that initializes its inventory.
 
