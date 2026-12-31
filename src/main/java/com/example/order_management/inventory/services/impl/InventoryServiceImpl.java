@@ -6,6 +6,7 @@ import com.example.order_management.inventory.repositories.entities.Inventory;
 import com.example.order_management.inventory.services.InventoryService;
 import com.example.order_management.inventory.dtos.InventoryDto;
 import jakarta.transaction.Transactional;
+import io.micrometer.observation.annotation.Observed;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -57,6 +58,7 @@ public class InventoryServiceImpl implements InventoryService {
 
     @Override
     @Transactional
+    @Observed(name = "inventory.add")
     public InventoryDto addInventory(Long productId, Integer quantity) {
         var inventory =  inventoryRepository.findByProductId(productId).
                 orElse( new Inventory());

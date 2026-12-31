@@ -7,6 +7,7 @@ import com.example.order_management.product.repositories.ProductRepository;
 import com.example.order_management.product.services.ProductService;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import io.micrometer.observation.annotation.Observed;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,7 @@ public class ProductServiceImpl implements ProductService {
     private ApplicationEventPublisher eventPublisher;
     @Override
     @Transactional
+    @Observed(name = "product.save")
     public ProductDto saveProduct(ProductDto productDto) {
         var product = productMapper.toEntity(productDto);
         boolean newProduct = productDto.id() == null || productDto.id() == 0;
